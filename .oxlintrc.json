@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "oxc", "import", "unicorn", "react", "jsx-a11y"],
+  "env": { "browser": true, "node": true },
+  "ignorePatterns": ["src/routeTree.gen.ts", ".output/**", "node_modules/**", "drizzle/**"],
+  "rules": {
+    "no-shadow": "error",
+    "eslint/no-console": "error",
+    "eslint/no-nested-ternary": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "oxc/no-barrel-file": "error",
+    "import/no-namespace": "off",
+    "react/rules-of-hooks": "error",
+    "react/incompatible-library": "off",
+    "jsx-a11y/no-autofocus": ["error", { "ignoreNonDOM": true }],
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/no-noninteractive-tabindex": ["error", { "roles": ["region"] }]
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx"],
+      "env": { "vitest": true }
+    },
+    {
+      "files": ["src/cli/**/*.ts", "src/mcp/**/*.ts", "src/db/migrate.ts", "src/db/seed.ts"],
+      "rules": {
+        "eslint/no-console": "off"
+      }
+    }
+  ]
+}
